@@ -19,6 +19,8 @@ export default function Dishes() {
   const [msg, setMsg] = useState<{ t: string; bad?: boolean } | null>(null);
   const [busy, setBusy] = useState(false), [uploading, setUploading] = useState(0);
   const [arm, setArm] = useState<string | null>(null);
+  const [urls, setUrls] = useState<Record<string, string>>({});
+  const src = (k: string) => urls[k] || '/img/' + k;
   const form = useRef<HTMLFormElement>(null);
   const load = () => api<AP[]>('/api/admin/products').then(setItems);
   useEffect(() => { load(); }, []);
@@ -26,6 +28,7 @@ export default function Dishes() {
 
   const startEdit = (d: AP | null) => {
     setEdit(d?.id ?? null); setMsg(null);
+    if (d) setUrls(u => ({ ...u, ...Object.fromEntries(d.photoKeys.map((k, i) => [k, d.photos[i]])) }));
     setF(d ? { words: d.words, slug: d.slug, kind: d.kind, pattern: d.pattern, ink: d.ink, tagline: d.tagline, description: d.description, price: dollars(d.price), salePrice: dollars(d.salePrice), christmas: d.christmas, featured: d.featured, isNew: d.isNew, photoKeys: d.photoKeys } : { ...blank });
     form.current?.scrollIntoView({ behavior: 'smooth', block: 'start' }); setTimeout(() => form.current?.querySelector<HTMLInputElement>('[name=words]')?.focus({ preventScroll: true }), 300);
   };
@@ -38,7 +41,7 @@ export default function Dishes() {
     if (files.length > room) setMsg({ t: `Up to ${MAX_PHOTOS} photos per dish. The first ${room} were added.`, bad: true });
     setUploading(list.length);
     for (const file of list) {
-      try { const r = await upload(file); setF(x => ({ ...x, photoKeys: [...x.photoKeys, r.key].slice(0, MAX_PHOTOS) })); }
+      try { const r = await upload(file); setUrls(u => ({ ...u, [r.key]: r.url })); setF(x => ({ ...x, photoKeys: [...x.photoKeys, r.key].slice(0, MAX_PHOTOS) })); }
       catch (e) { setMsg({ t: (e as Error).message === 'resize' ? 'That photo could not be opened. Try a JPG or PNG.' : (e as Error).message, bad: true }); }
       setUploading(n => n - 1);
     }
@@ -72,7 +75,7 @@ export default function Dishes() {
         <label className="fld">Sale price (optional)<input inputMode="decimal" value={f.salePrice} onChange={e => set('salePrice', e.target.value)} placeholder="Lower than the price" /></label></div>
       <fieldset><legend>Photos ({f.photoKeys.length} of {MAX_PHOTOS}). The first is the main photo, the second shows on hover.</legend>
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill,minmax(96px,1fr))', gap: 10 }}>
-          {f.photoKeys.map((k, i) => <div key={k} style={{ display: 'grid', gap: 4 }}><div style={{ aspectRatio: '4/5', overflow: 'hidden', background: '#efe9e3', boxShadow: i === 0 ? '0 0 0 2px var(--ox)' : undefined }}><img className="ph" src={'/img/' + k} alt={`Photo ${i + 1}`} /></div>
+          {f.photoKeys.map((k, i) => <div key={k} style={{ display: 'grid', gap: 4 }}><div style={{ aspectRatio: '4/5', overflow: 'hidden', background: '#efe9e3', boxShadow: i === 0 ? '0 0 0 2px var(--ox)' : undefined }}><img className="ph" src={src(k)} alt={`Photo ${i + 1}`} /></div>
             <div style={{ display: 'flex', justifyContent: 'space-between' }}><button type="button" className="lk" style={{ margin: 0 }} aria-label={`Move photo ${i + 1} earlier`} disabled={i === 0} onClick={() => move(i, -1)}>←</button><button type="button" className="lk" style={{ margin: 0 }} onClick={() => set('photoKeys', f.photoKeys.filter(x => x !== k))}>Remove</button><button type="button" className="lk" style={{ margin: 0 }} aria-label={`Move photo ${i + 1} later`} disabled={i === f.photoKeys.length - 1} onClick={() => move(i, 1)}>→</button></div></div>)}
         </div>
         {f.photoKeys.length < MAX_PHOTOS && <label className="btn ol" style={{ marginTop: 12, width: 'max-content' }}>{uploading ? `Uploading ${uploading}…` : 'Add photos'}<input type="file" accept="image/*" multiple className="sr" onChange={e => { addPhotos(e.target.files); e.target.value = ''; }} /></label>}

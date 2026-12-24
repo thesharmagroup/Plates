@@ -76,7 +76,7 @@ export default function Layout() {
   const results = useMemo(() => (products ?? []).filter(d => (q ? matchQuery(d, q) : d.isNew)).slice(0, 5), [products, q]);
 
   return <>
-    {config && !config.launched && <div className="pre">Preview of the Filthy Dishes shop. It is not open yet, and the dishes shown are samples.</div>}
+    {config && !config.launched && <div className="pre">Preview of the Filthy Dishes shop. It is not open yet, and the dishes shown are samples.{import.meta.env.VITE_PREVIEW ? ' Nothing is charged in this preview.' : ''}</div>}
     <header id="hd" ref={hd}><div className="in hw">
       <button className="hb" id="hb" aria-label="Menu" aria-expanded={menu} aria-controls="mm" onClick={() => { const o = !menu; closeAll(); setMenu(o); }}><i></i><i></i><i></i></button>
       <Link className="logo" to="/">Filthy Dishes</Link>

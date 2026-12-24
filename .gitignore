@@ -10,3 +10,4 @@ dist
 !.env.example
 .cloudflare/
 test-shots
+dist-preview

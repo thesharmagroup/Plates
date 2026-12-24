@@ -14,7 +14,8 @@
     "db:seed:remote": "wrangler d1 execute filthy-dishes --remote --file=seed/sample-dishes.sql",
     "launch:remove-samples": "wrangler d1 execute filthy-dishes --remote --command \"DELETE FROM products WHERE is_sample = 1\"",
     "test:e2e": "node tests/e2e-phone.cjs",
-    "deploy": "npm run build && wrangler deploy"
+    "deploy": "npm run build && wrangler deploy",
+    "build:preview": "vite build --config vite.preview.config.ts && node scripts/inline-preview.mjs"
   },
   "dependencies": {
     "react": "^19.3.1",

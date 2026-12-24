@@ -1,6 +1,7 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
-import { BrowserRouter, Route, Routes } from 'react-router';
+import { BrowserRouter, HashRouter, Route, Routes } from 'react-router';
+import { installPreview } from './preview/mock';
 import './styles/app.css';
 import { SVG_DEFS } from './lib/defs.svg';
 import { StoreProvider } from './store';
@@ -19,10 +20,13 @@ import Orders from './admin/Orders';
 import Settings from './admin/Settings';
 
 document.documentElement.classList.add('js');
+const PREVIEW = !!import.meta.env.VITE_PREVIEW;
+if (PREVIEW) installPreview();
+const Router = PREVIEW ? HashRouter : BrowserRouter;
 document.getElementById('defs')!.innerHTML = SVG_DEFS;
 
 createRoot(document.getElementById('root')!).render(
-  <StrictMode><StoreProvider><BrowserRouter><Routes>
+  <StrictMode><StoreProvider><Router><Routes>
     <Route element={<Layout />}>
       <Route index element={<Home />} />
       <Route path="shop" element={<Shop />} />
@@ -39,5 +43,5 @@ createRoot(document.getElementById('root')!).render(
       <Route path="admin" element={<AdminShell />}><Route index element={<Dishes />} /><Route path="orders" element={<Orders />} /><Route path="settings" element={<Settings />} /></Route>
       <Route path="*" element={<NotFound />} />
     </Route>
-  </Routes></BrowserRouter></StoreProvider></StrictMode>,
+  </Routes></Router></StoreProvider></StrictMode>,
 );
