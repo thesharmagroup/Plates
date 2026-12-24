@@ -13,7 +13,7 @@
     {
       "binding": "DB",
       "database_name": "filthy-dishes",
-      "database_id": "REPLACE_WITH_YOUR_D1_DATABASE_ID",
+      "database_id": "a86d4bfd-ef4b-4636-925b-f8c8e5ff3137",
       "migrations_dir": "migrations"
     }
   ],
@@ -21,7 +21,7 @@
   "vars": {
     // Set to "true" only on launch day: removes the preview banner and noindex.
     "LAUNCHED": "false",
-    "SITE_URL": "http://localhost:5173", // set to the live address, e.g. https://filthydishes.ca
+    "SITE_URL": "https://filthy-dishes.cloudgroup.workers.dev", // change when a custom domain is added
     "MAIL_FROM": "Filthy Dishes <orders@example.com>",
     "OWNER_EMAIL": ""
   }
