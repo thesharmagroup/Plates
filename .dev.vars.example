@@ -1,0 +1,7 @@
+# Copy to .dev.vars for local development.
+ADMIN_PASSWORD_HASH=   # node scripts/hash-password.mjs 'your password'
+STRIPE_SECRET_KEY=     # sk_test_... (leave empty and set DEV_FAKE_STRIPE=1 to use the local stand-in)
+STRIPE_WEBHOOK_SECRET= # whsec_... from `stripe listen`
+RESEND_API_KEY=        # optional locally; emails are logged to the email_log table without it
+OWNER_EMAIL=
+DEV_FAKE_STRIPE=1

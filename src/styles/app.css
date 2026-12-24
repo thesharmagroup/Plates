@@ -1,0 +1,6 @@
+/* Tailwind theme + utilities only (no preflight), so the design's own reset stays in charge. */
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities);
+@import "./design.css";
+/* Additions for the live store (admin chips as links/buttons). */
+.chips a.active { background: var(--ink); color: #fff; }
