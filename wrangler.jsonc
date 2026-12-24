@@ -21,7 +21,7 @@
   "vars": {
     // Set to "true" only on launch day: removes the preview banner and noindex.
     "LAUNCHED": "false",
-    "SITE_URL": "http://localhost:5173",
+    "SITE_URL": "http://localhost:5173", // set to the live address, e.g. https://filthydishes.ca
     "MAIL_FROM": "Filthy Dishes <orders@example.com>",
     "OWNER_EMAIL": ""
   }

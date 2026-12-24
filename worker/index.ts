@@ -146,7 +146,8 @@ async function api(req: Request, env: Env, url: URL): Promise<Response> {
   }
   if (p === '/api/admin/settings' && m === 'GET') {
     const s = await getSettings(env);
-    return json({ ...(await getConfig(env)), pages: Object.fromEntries(PAGES.map(k => [k, s['page_' + k] || ''])), ownerEmail: env.OWNER_EMAIL, emailReady: !!env.RESEND_API_KEY });
+    return json({ ...(await getConfig(env)), pages: Object.fromEntries(PAGES.map(k => [k, s['page_' + k] || ''])), ownerEmail: env.OWNER_EMAIL, emailReady: !!env.RESEND_API_KEY,
+      paymentMode: env.STRIPE_SECRET_KEY?.startsWith('sk_live_') ? 'live' : env.STRIPE_SECRET_KEY ? 'test' : env.DEV_FAKE_STRIPE === '1' ? 'local' : 'off' });
   }
   if (p === '/api/admin/settings' && m === 'PUT') {
     const b = await body(req);

@@ -3,7 +3,7 @@ import { api } from '../lib/api';
 import { useStore } from '../store';
 import { PROVINCES, type ShippingRate } from '../../shared/catalog';
 
-interface S { customPrices: { plate: number | null; cup: number | null }; shippingRates: ShippingRate[]; taxEnabled: boolean; pages: Record<string, string>; stripeReady: boolean; emailReady: boolean; ownerEmail: string; launched: boolean }
+interface S { customPrices: { plate: number | null; cup: number | null }; shippingRates: ShippingRate[]; taxEnabled: boolean; pages: Record<string, string>; stripeReady: boolean; paymentMode: 'live' | 'test' | 'local' | 'off'; emailReady: boolean; ownerEmail: string; launched: boolean }
 const d = (c: number | null | undefined) => (c || c === 0 ? String(c / 100) : '');
 const c = (s: string) => { const n = +String(s).replace(/[^\d.]/g, ''); return s.trim() === '' ? null : Math.round(n * 100); };
 type Row = { id: string; label: string; price: string; provinces: string[]; free: string };
@@ -25,7 +25,7 @@ export default function Settings() {
   };
   return <form className="fx" onSubmit={save} style={{ maxWidth: 860 }}>
     <div className="ok2" style={{ padding: 24 }}><h2 style={{ fontSize: 28 }}>Store status</h2>
-      <p>Payments: {s.stripeReady ? 'connected' : 'not connected (add the Stripe keys)'}. Order emails: {s.emailReady ? 'connected' : 'not connected (add the Resend key)'}. Owner alerts go to: {s.ownerEmail || 'not set'}. Shop: {s.launched ? 'live' : 'preview, hidden from search engines'}.</p></div>
+      <p>Payments: {({ live: 'live, taking real payments', test: 'Stripe test mode, no real charges', local: 'local test stand-in, not Stripe', off: 'not connected (add the Stripe keys)' })[s.paymentMode]}. Order emails: {s.emailReady ? 'connected' : 'not connected (add the Resend key)'}. Owner alerts go to: {s.ownerEmail || 'not set'}. Shop: {s.launched ? 'live' : 'preview, hidden from search engines'}.</p></div>
     <h2>Custom dish prices</h2>
     <div className="fr"><label className="fld">Custom plate<input inputMode="decimal" value={plate} onChange={e => setPlate(e.target.value)} placeholder="Not set" /></label><label className="fld">Custom teacup and saucer<input inputMode="decimal" value={cup} onChange={e => setCup(e.target.value)} placeholder="Not set" /></label></div>
     <p style={{ color: 'var(--mut)', fontSize: 14 }}>Leave empty to keep custom orders closed.</p>

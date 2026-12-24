@@ -11,7 +11,7 @@ export function AdminShell() {
   if (state === 'out') return <Login onIn={() => setState('in')} />;
   return <section className="in pg"><p className="eb">Store owner</p>
     <nav className="chips" aria-label="Admin" style={{ margin: '10px 0 30px', borderBottom: '1px solid var(--line)' }}>
-      <NavLink to="/admin" end>Dishes</NavLink><NavLink to="/admin/orders">Orders</NavLink><NavLink to="/admin/settings">Prices and pages</NavLink>
+      <NavLink to="/admin" end>Dishes</NavLink><NavLink to="/admin/orders">Orders</NavLink><NavLink to="/admin/settings">Settings</NavLink>
       <button className="lk" style={{ marginLeft: 'auto' }} onClick={async () => { await api('/api/admin/logout', { body: {} }); setState('out'); nav('/admin'); }}>Sign out</button></nav>
     <Outlet context={{ signOut: () => setState('out') }} /></section>;
 }
