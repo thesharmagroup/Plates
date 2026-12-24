@@ -17,7 +17,9 @@
       "migrations_dir": "migrations"
     }
   ],
-  "r2_buckets": [{ "binding": "PHOTOS", "bucket_name": "filthy-dishes-photos" }],
+  // R2 disabled temporarily so you can deploy without activating R2.
+  // Re-enable once bucket "filthy-dishes-photos" is created in Cloudflare Dashboard -> R2:
+  // "r2_buckets": [{ "binding": "PHOTOS", "bucket_name": "filthy-dishes-photos" }],
   "vars": {
     // Set to "true" only on launch day: removes the preview banner and noindex.
     "LAUNCHED": "false",
