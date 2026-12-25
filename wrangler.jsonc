@@ -23,7 +23,7 @@
   "vars": {
     // Set to "true" only on launch day: removes the preview banner and noindex.
     "LAUNCHED": "false",
-    "SITE_URL": "https://filthy-dishes.cloudgroup.workers.dev", // change when a custom domain is added
+    "SITE_URL": "https://plates.cloudgroup.workers.dev", // change when a custom domain is added
     "MAIL_FROM": "Filthy Dishes <orders@example.com>",
     "OWNER_EMAIL": ""
   }
